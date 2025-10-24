@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Спроси у Абдулла-хана II — чат</title>
+<meta name="description" content="Учебный чат: сцена + диалог про Абдулла-хана II (Шейбаниды), развитие науки и образования, архитектуру, искусство и поддержку культуры. 5 подсказок, скрываемые темы, иконки хана/пользователя." />
+<style>
+  :root{
+    --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37;
+    --shadow:0 18px 46px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:radial-gradient(60% 80% at 30% 20%, #173254 0%, #0f1b2b 60%, #0a1522 100%);
+    color:var(--text);
+    font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial
+  }
+  a{color:var(--gold)}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:30;
+    background:linear-gradient(180deg,rgba(15,27,43,.96),rgba(15,27,43,.82));
+    border-bottom:1px solid rgba(212,175,55,.28);
+    backdrop-filter:blur(6px)
+  }
+  .wrap{max-width:1440px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.6px}
+  .logo{
+    width:40px;height:40px;border-radius:12px;
+    background:linear-gradient(180deg,#15263f,#0f1b2b);
+    border:1px solid #ffffff26;display:grid;place-items:center;box-shadow:var(--shadow)
+  }
+  .logo:after{content:"⚔️";font-weight:900;font-size:18px}
+  .muted{color:var(--muted);font-size:12px}
+  .head-right{margin-left:auto;display:flex;gap:10px}
+  .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(212,175,55,.5);background:#0e1a2a;color:var(--gold);cursor:pointer}
+
+  /* Layout */
+  .shell{max-width:1440px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(780px,1fr) 420px;gap:20px}
+
+  /* Stage */
+  .hero{position:relative;min-height:82vh;display:grid;place-items:center;border-radius:18px;background:linear-gradient(180deg,#13243a,#0e1a2a);
+    border:1px solid #ffffff14;box-shadow:var(--shadow);overflow:hidden}
+  .stage{position:relative;width:100%;height:min(86vh,calc(100vh - 160px));border-radius:16px;border:1px solid #ffffff22;overflow:hidden;background:#0b1626}
+  .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease .2s, transform 1.2s ease .2s}
+  .stage.open .poster{opacity:1;transform:scale(1)}
+  .curtain{position:absolute;top:0;bottom:0;width:52%;
+    background:
+      radial-gradient(120% 120% at 50% -10%, rgba(212,175,55,.25), transparent 45%),
+      repeating-linear-gradient(90deg, #1b2f4a 0 10px, #192a42 10px 20px),
+      linear-gradient(180deg,#1a2f4a,#0f1b2b);
+    box-shadow:inset -10px 0 20px rgba(0,0,0,.35);
+    transition:transform 1s cubic-bezier(.22,.8,.18,1);
+    border-top:8px solid rgba(212,175,55,.45)
+  }
+  .curtain.left{left:0;border-right:2px solid rgba(212,175,55,.6);transform:translateX(0)}
+  .curtain.right{right:0;border-left:2px solid rgba(212,175,55,.6);transform:translateX(0)}
+  .stage.open .curtain.left{transform:translateX(-100%)}
+  .stage.open .curtain.right{transform:translateX(100%)}
+  .pull{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:10px 16px;border-radius:999px;z-index:3;
+    border:1px solid rgba(212,175,55,.6);background:#0f1b2b;color:var(--gold);cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  .stage.open .pull{opacity:0;pointer-events:none;transform:scale(.95)}
+  .hint{position:absolute;bottom:14px;left:14px;padding:6px 10px;border-radius:999px;border:1px solid #ffffff22;}
+
+  /* Chat */
+  .panel{display:flex;flex-direction:column;height:min(86vh,880px);background:rgba(19,36,58,.78);backdrop-filter:blur(4px);
+    border:1px solid #ffffff14;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .chat-head{display:flex;flex-direction:column;gap:8px;padding:14px;border-bottom:1px solid #ffffff12;background:linear-gradient(180deg,#13243a,#11243a)}
+  .chat-head h2{margin:0;font-size:18px;letter-spacing:.3px}
+  .suggest{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:8px 12px;border-radius:999px;border:1px solid #ffffff28;background:#0f1b2b;color:var(--text);cursor:pointer;opacity:0;transform:translateY(6px)}
+  .chip.show{opacity:1;transform:none;transition:opacity .4s ease, transform .4s ease}
+
+  .chat-log{padding:14px;height:100%;overflow:auto;scroll-behavior:smooth}
+  .msg{display:flex;gap:10px;margin:10px 0;opacity:0;transform:translateY(6px)}
+  .msg.pop{opacity:1;transform:none;transition:opacity .25s ease, transform .25s ease}
+  .msg.you{flex-direction:row-reverse}
+  .bubble{max-width:78%;padding:12px 14px;border-radius:14px;border:1px solid #ffffff20;background:#0e1a2a;white-space:pre-wrap}
+  .you .bubble{background:#0f1b2b}
+  .avatar{width:36px;height:36px;border-radius:10px;border:1px solid #ffffff24;overflow:hidden;background:#0b1626;display:grid;place-items:center}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .typing .bubble{opacity:.7}
+  .composer{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff12;background:linear-gradient(180deg,#0f1b2b,#0e1a2a)}
+  .input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid #ffffff25;background:#0f1b2b;color:var(--text)}
+
+  /* Toggleable topics UI */
+  .linkbtn{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:8px}
+  .linkbtn:hover{color:var(--text);background:#ffffff10}
+  .topics{margin-top:8px;padding:8px;border:1px solid #ffffff14;border-radius:12px;background:#0e1a2a}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{padding:6px 10px;border-radius:999px;border:1px solid #ffffff28;background:#0f1b2b;color:var(--text);cursor:pointer;font-size:12px}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .shell{grid-template-columns:1fr}
+    .panel{height:auto;min-height:56vh}
+    .hero{min-height:70vh}
+    .stage{height:min(74vh,calc(100vh - 180px))}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap reveal">
+      <div class="brand"><div class="logo"></div>
+        <div>
+          <div>Спроси у <span style="color:var(--gold)">Абдулла-хана II</span></div>
+          <div class="muted">Шейбаниды • культура и власть: XVI век (Мавераннахр/Бухара)</div>
+        </div>
+      </div>
+      <div class="head-right">
+        <button class="btn" id="btnReplay">Повторить эффект</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- HERO -->
+    <section class="hero reveal" id="hero">
+      <div class="stage" id="stage">
+        <img class="poster" id="heroImg" src="img/A2.png" alt="Абдулла-хан II"
+             onerror="this.src='data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 1600 900&quot;><defs><linearGradient id=&quot;g&quot; x1=&quot;0&quot; x2=&quot;1&quot;><stop offset=&quot;0&quot; stop-color=&quot;%2313243a&quot;/><stop offset=&quot;1&quot; stop-color=&quot;%230f1b2b&quot;/></linearGradient></defs><rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;url(#g)&quot;/><text x=&quot;50%&quot; y=&quot;50%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;%23d4af37&quot; font-size=&quot;42&quot; font-family=&quot;Arial&quot;>Добавьте фото: img/AbdullahII.jpg</text></svg>'"/>
+        <button class="pull" id="openCurtain">Открыть занавес</button>
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+        <div class="hint">Подсказка: вопросы — в правой панели</div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="panel reveal" id="panel">
+      <div class="chat-head">
+        <h2 style="display:flex;align-items:center;gap:8px">
+          Задай вопрос
+          <button class="linkbtn" id="btnToggleTags" title="Показать/скрыть темы">Темы ▾</button>
+        </h2>
+        <div class="suggest" id="suggest"></div>
+        <div class="topics" id="topics" hidden>
+          <div class="tags" id="tags"></div>
+        </div>
+      </div>
+
+      <div class="chat-log" id="log"></div>
+      <div class="composer">
+        <input class="input" id="input" placeholder="Например: Как вы поддерживали учёных и художников при дворе?" />
+        <button class="btn" id="send">Спросить</button>
+      </div>
+    </section>
+  </div>
+
+<script>
+/* ==== ДАННЫЕ ПЕРСОНЫ ==== */
+const persona = {
+  name: 'Абдулла-хан II',
+  // Ровно 5 подсказок (из презентации)
+  prompts: [
+    'Наука и образование при Шейбанидах: ключевые черты',
+    'Архитектура и изобразительное искусство при Абдулла-хане II',
+    'Библиотеки и книжные фонды: как пополнялись?',
+    'Как правители поддерживали культуру и учёных?',
+    'Итоги: почему культура расцвела в эпоху Шейбанидов?'
+  ],
+  rules: [
+    // «расскажи о себе», «несколько фактов»
+    {
+      test: /(расскажи|поведай|скажи|опиши).*(о себе|про себя|несколько фактов)/i,
+      reply: () =>
+        'Кто я в рамках урока: правитель Бухарского ханства (Шейбанид), при котором усилилась централизация и покровительство культуре. Двор — место научных диспутов; поддержаны каллиграфы, художники, врачи.'
+    },
+    // «как стал ханом»
+    {
+      test: /((как|каким[^ ]* образом).*(стал|стал(а)?)\s+хан(ом)?)|(^ханом.*как)/i,
+      reply: () =>
+        'Власть утверждалась в борьбе шейбанидских линий и через опору на Бухару. Моя задача — укрепить единство и порядок, опираясь на двор и городские элиты.'
+    },
+    // «расскажи об экономике/деятельности» → коротко, но возвращаем к теме культуры
+    {
+      test: /(расскажи|скажи|объясни).*(экономик|деятельност)/i,
+      reply: () =>
+        'Хозяйство — опора власти (налоги, ремёсла, торговля). Но в рамках этого урока ключевой акцент — культура: образование, архитектура, искусство и библиотеки. Спросите про них — отвечу подробно.'
+    },
+
+    // Наука и образование
+    {
+      test: /(наук|образован|медицин|математик|геомет|астроном|фикх|каллиграф|медрес|школ)/i,
+      reply: () =>
+        'Наука и образование: развиваются медицина, математика, геометрия, астрономия; поддерживаются фикх и каллиграфия. Переводятся исторические труды на тюркский и узбекский языки (напр., «Зафар-наме»). Действует многоступенчатая система: школа → 3 ступени медресе (по ~8 лет каждая).'
+    },
+
+    // Архитектура, искусство, библиотеки
+    {
+      test: /(архитектур|строен|миниатюр|портрет|библиотек|книг|искусств)/i,
+      reply: () =>
+        'Архитектура и искусство: при мне возводится свыше тысячи объектов; расцвет миниатюры и портретности, появляются изображения простых людей. Библиотеки активно пополняются, в т.ч. трофеями походов; библиотека Абдулазиз-хана — один из центров культуры и науки.'
+    },
+
+    // Поддержка правителями
+    {
+      test: /(поддержк|покровительств|диспут|при дворе|учёных|художник|каллиграф)/i,
+      reply: () =>
+        'Поддержка культуры: правители (Шейбани-хан, Убайдулла-хан, Абдулла-хан II) сами сочиняют стихи и поэмы; при дворе — научные диспуты; целенаправленно поддерживаются каллиграфы, художники, учёные и врачи.'
+    },
+
+    // Итоговый смысл/вопрос на размышление
+    {
+      test: /(может ли правитель|изменить ход истории|создавая условия)/i,
+      reply: () =>
+        'Мысль к размышлению: правитель не создаёт культуру «из ничего», но он может запустить эффект — условия, финансирование, престиж. Это ускоряет развитие и оставляет долгий след в архитектуре, книгах и школах.'
+    },
+
+    // Приветствие
+    {
+      test: /(привет|здравств|добрый\s+(день|вечер|утро)|как\s+дела)/i,
+      reply: () => 'Приветствую. Спрашивайте о культуре и политике моей эпохи — отвечу кратко и по существу.'
+    }
+  ],
+  // Короткие факты (обогащение)
+  knowledge: [
+    {tags:['наука','образование','медресе'], text:'Многоступенчатая система: школа → три ступени медресе (долгие курсы).'},
+    {tags:['переводы','зафар-наме'], text:'Перевод исторических трудов на тюркский и узбекский (напр., «Зафар-наме»).'},
+    {tags:['архитектура','миниатюра','портрет'], text:'Свыше 1000 построек; развитие миниатюры и портретности, изображения простых людей.'},
+    {tags:['библиотеки','абдулазиз-хан'], text:'Библиотеки пополнялись во время походов; библиотека Абдулазиз-хана — значимый центр.'},
+    {tags:['правители','диспуты'], text:'Шейбани-хан, Убайдулла-хан, Абдулла-хан II — покровительство науке, поэзии, диспуты при дворе.'}
+  ]
+};
+
+/* ==== DOM ==== */
+const $ = sel => document.querySelector(sel);
+const log = $('#log');
+const input = $('#input');
+const sendBtn = $('#send');
+const suggest = $('#suggest');
+
+/* ==== АВАТАРЫ ==== */
+const ICONS = { they: 'img/icon-president.png', you: 'img/icon-user.png' };
+function avatarImg(kind){
+  const src = kind==='you' ? ICONS.you : ICONS.they;
+  const fallback = kind==='you' ? '🙂' : '👑';
+  return `<img src="${src}" alt="${kind==='you'?'Пользователь':'Хан'}" onerror="this.outerHTML='${fallback}'"/>`;
+}
+
+/* ==== СООБЩЕНИЯ ==== */
+function addMsg(who, text){
+  const side = (who === 'you') ? 'you' : 'they';
+  const el = document.createElement('div');
+  el.className = `msg ${side}`;
+  el.innerHTML = `
+    <div class="avatar">${avatarImg(who)}</div>
+    <div>
+      <div class="bubble">${text}</div>
+      <div class="meta">${ who === 'you' ? 'Вы' : persona.name }</div>
+    </div>`;
+  log.appendChild(el);
+  requestAnimationFrame(()=> el.classList.add('pop'));
+  log.scrollTop = log.scrollHeight;
+}
+
+function typeIndicator(){
+  const el = document.createElement('div');
+  el.className = 'msg they typing';
+  el.innerHTML = `
+    <div class="avatar">${avatarImg('they')}</div>
+    <div>
+      <div class="bubble">Печатает…</div>
+      <div class="meta">${persona.name}</div>
+    </div>`;
+  log.appendChild(el);
+  requestAnimationFrame(()=> el.classList.add('pop'));
+  log.scrollTop = log.scrollHeight;
+  return el;
+}
+
+/* ==== ЛОГИКА ОТВЕТОВ ==== */
+function enrich(answer, q){
+  const words = (q||'').toLowerCase().split(/[^a-zа-яё0-9]+/i).filter(Boolean);
+  const hits = persona.knowledge.filter(f=> f.tags.some(t=> words.some(w=> t.includes(w) || w.includes(t)))).slice(0,2);
+  if(hits.length){
+    const extra = '\n\nКороткие факты:\n' + hits.map(f=>'• '+f.text).join('\n');
+    return answer + extra;
+  }
+  return answer;
+}
+
+function findRule(q){
+  for (const r of persona.rules) {
+    if (r.test.test(q)) return r;
+  }
+  // Вопрос вне темы — мягко вернём к предмету
+  return {
+    reply: () =>
+      'Это, наверное, лишнее для нашей темы. Сформулируйте вопрос про культуру, образование, архитектуру, библиотеки или поддержку учёных в эпоху Шейбанидов.'
+  };
+}
+
+function send(){
+  const q = (input.value||'').trim();
+  if(!q) return;
+  addMsg('you', q);
+  input.value = '';
+
+  sendBtn.disabled = true;
+  const typing = typeIndicator();
+  const rule = findRule(q.toLowerCase());
+  const base = (typeof rule.reply==='function' ? rule.reply(q) : rule.reply);
+  const answer = enrich(base, q);
+  const delay = 300 + Math.min(1200, Math.max(400, answer.length*10));
+  setTimeout(()=>{
+    typing.remove();
+    addMsg('they', answer);
+    sendBtn.disabled = false; input.focus();
+  }, delay);
+}
+
+/* ==== РЕНДЕР 5 ПОДСКАЗОК (готовые вопросы) ==== */
+[
+  'Чем отличались наука и образование при Шейбанидах?',
+  'Какие черты архитектуры и миниатюры эпохи Абдулла-хана II?',
+  'Как пополнялись библиотеки и почему это важно?',
+  'Как правители поддерживали культуру и учёных при дворе?',
+  'Почему культура расцвела в эту эпоху? Ваш вывод.'
+].slice(0,5).forEach((p,i)=>{
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.textContent = p;
+  b.onclick = ()=>{ input.value = p; send(); };
+  suggest.appendChild(b);
+  setTimeout(()=> b.classList.add('show'), 120 + i*90);
+});
+
+/* ==== СКРЫВАЕМЫЕ ТЕМЫ ==== */
+const tagsBox = document.getElementById('tags');
+[
+  ['наука/образование','Расскажите о науке и системе медресе.'],
+  ['архитектура','Что строилось и чем знамениты миниатюры?'],
+  ['библиотеки','Как пополнялись фонды и где центры?'],
+  ['поддержка правителей','Какие формы покровительства культуре?'],
+  ['вопрос на размышление','Может ли правитель изменить ход истории, создавая условия?']
+].forEach(([label,question])=>{
+  const t = document.createElement('button');
+  t.className = 'tag';
+  t.textContent = label;
+  t.onclick = ()=>{ input.value = question; send(); };
+  tagsBox.appendChild(t);
+});
+
+document.getElementById('btnToggleTags').onclick = ()=>{
+  const box = document.getElementById('topics');
+  const hidden = box.hasAttribute('hidden');
+  if(hidden){
+    box.removeAttribute('hidden');
+    document.getElementById('btnToggleTags').textContent = 'Темы ▴';
+  }else{
+    box.setAttribute('hidden','');
+    document.getElementById('btnToggleTags').textContent = 'Темы ▾';
+  }
+};
+
+/* ==== КНОПКИ/СЦЕНА ==== */
+sendBtn.onclick = send;
+input.addEventListener('keydown', e=>{ if(e.key==='Enter') send(); });
+
+function openCurtains(){ document.getElementById('stage').classList.add('open'); }
+function resetCurtains(){ document.getElementById('stage').classList.remove('open'); }
+document.getElementById('openCurtain').onclick = openCurtains;
+document.getElementById('btnReplay').onclick = ()=>{ resetCurtains(); setTimeout(openCurtains, 200); };
+setTimeout(openCurtains, 900);
+
+/* ==== Reveal-on-scroll ==== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('inview'); });
+},{ threshold:.15 });
+[...document.querySelectorAll('.reveal')].forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
